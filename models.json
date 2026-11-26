@@ -1,0 +1,412 @@
+{
+ "groups": [
+  {
+   "id": "mt",
+   "name": "MadeİnTurkey",
+   "items": [
+    {
+     "id": "1.2",
+     "name": "MadeİnTurkey 1.2",
+     "desc": "En akıllı model, her iş için",
+     "tier": "Free"
+    },
+    {
+     "id": "1.2 Demo",
+     "name": "MadeİnTurkey 1.2 Demo",
+     "desc": "Deneme sürümü",
+     "tier": "Free"
+    },
+    {
+     "id": "1.1",
+     "name": "MadeİnTurkey 1.1",
+     "desc": "Hızlı ve hafif",
+     "tier": "Free"
+    },
+    {
+     "id": "1.2 Beta",
+     "name": "MadeİnTurkey 1.2 Beta",
+     "desc": "Yeni özellikleri ilk sen dene",
+     "tier": "Pro"
+    }
+   ]
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "items": [
+    {
+     "id": "claude-fable-5-2",
+     "name": "Claude Fable 5.2",
+     "desc": "En üst seviye zekâ",
+     "tier": "Ultra"
+    },
+    {
+     "id": "claude-opus-5-5",
+     "name": "Claude Opus 5.5",
+     "desc": "Zor işler için derin düşünme",
+     "tier": "Ultra"
+    },
+    {
+     "id": "claude-fable-5-1",
+     "name": "Claude Fable 5.1",
+     "desc": "Güçlü ve yaratıcı",
+     "tier": "Pro"
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "name": "Claude Sonnet 5.5",
+     "desc": "Dengeli, güçlü ve hızlı",
+     "tier": "Pro"
+    },
+    {
+     "id": "claude-opus-4-1",
+     "name": "Claude Opus 4.1",
+     "desc": "Kod ve analizde sağlam",
+     "tier": "Pro"
+    },
+    {
+     "id": "claude-sonnet-4-5",
+     "name": "Claude Sonnet 4.5",
+     "desc": "Hızlı ve yetenekli",
+     "tier": "Pro"
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5",
+     "desc": "Çok hızlı ve hafif",
+     "tier": "Pro"
+    }
+   ]
+  },
+  {
+   "id": "openai",
+   "name": "GPT",
+   "items": [
+    {
+     "id": "gpt-6-astra",
+     "name": "GPT 6 Astra",
+     "desc": "OpenAI’ın en yeni amiral gemisi",
+     "tier": "Ultra"
+    },
+    {
+     "id": "gpt-5-1",
+     "name": "GPT-5.1",
+     "desc": "Gelişmiş genel model",
+     "tier": "Ultra"
+    },
+    {
+     "id": "o3",
+     "name": "o3",
+     "desc": "Akıl yürütme odaklı",
+     "tier": "Ultra"
+    },
+    {
+     "id": "gpt-5",
+     "name": "GPT-5",
+     "desc": "Genel amaçlı güçlü model",
+     "tier": "Pro"
+    },
+    {
+     "id": "gpt-5-mini",
+     "name": "GPT-5 mini",
+     "desc": "Hızlı ve ekonomik",
+     "tier": "Pro"
+    },
+    {
+     "id": "gpt-5-nano",
+     "name": "GPT-5 nano",
+     "desc": "En hafif GPT",
+     "tier": "Pro"
+    },
+    {
+     "id": "o4-mini",
+     "name": "o4-mini",
+     "desc": "Hızlı akıl yürütme",
+     "tier": "Pro"
+    },
+    {
+     "id": "gpt-4.1",
+     "name": "GPT-4.1",
+     "desc": "Kod ve uzun metin",
+     "tier": "Pro"
+    },
+    {
+     "id": "gpt-4o",
+     "name": "GPT-4o",
+     "desc": "Çok yönlü klasik",
+     "tier": "Pro"
+    },
+    {
+     "id": "gpt-oss-120b",
+     "name": "gpt-oss 120B",
+     "desc": "Açık ağırlıklı büyük model",
+     "tier": "Pro"
+    },
+    {
+     "id": "gpt-oss-20b",
+     "name": "gpt-oss 20B",
+     "desc": "Açık ağırlıklı hafif model",
+     "tier": "Free"
+    }
+   ]
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "items": [
+    {
+     "id": "gemini-3-pro",
+     "name": "Gemini 3 Pro",
+     "desc": "Google’ın en gelişmiş modeli",
+     "tier": "Ultra"
+    },
+    {
+     "id": "gemini-3-flash",
+     "name": "Gemini 3 Flash",
+     "desc": "Yeni nesil hızlı model",
+     "tier": "Pro"
+    },
+    {
+     "id": "gemini-2.5-pro",
+     "name": "Gemini 2.5 Pro",
+     "desc": "Uzun bağlam ve analiz",
+     "tier": "Pro"
+    },
+    {
+     "id": "gemini-2.5-flash",
+     "name": "Gemini 2.5 Flash",
+     "desc": "Hızlı ve yetenekli",
+     "tier": "Pro"
+    },
+    {
+     "id": "gemini-2.5-flash-lite",
+     "name": "Gemini 2.5 Flash-Lite",
+     "desc": "Çok hafif",
+     "tier": "Pro"
+    },
+    {
+     "id": "gemini-2.0-flash",
+     "name": "Gemini 2.0 Flash",
+     "desc": "Çok hızlı",
+     "tier": "Pro"
+    }
+   ]
+  },
+  {
+   "id": "grok",
+   "name": "Grok",
+   "items": [
+    {
+     "id": "grok-4",
+     "name": "Grok 4",
+     "desc": "xAI’nin en güçlü modeli",
+     "tier": "Ultra"
+    },
+    {
+     "id": "grok-4-fast",
+     "name": "Grok 4 Fast",
+     "desc": "Güçlü ve hızlı",
+     "tier": "Pro"
+    },
+    {
+     "id": "grok-3",
+     "name": "Grok 3",
+     "desc": "Esprili ve güncel",
+     "tier": "Pro"
+    },
+    {
+     "id": "grok-3-mini",
+     "name": "Grok 3 mini",
+     "desc": "Hafif ve hızlı",
+     "tier": "Pro"
+    },
+    {
+     "id": "grok-code-fast",
+     "name": "Grok Code Fast",
+     "desc": "Kod odaklı",
+     "tier": "Pro"
+    }
+   ]
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "items": [
+    {
+     "id": "deepseek-r1",
+     "name": "DeepSeek R1",
+     "desc": "Adım adım akıl yürütür",
+     "tier": "Ultra"
+    },
+    {
+     "id": "deepseek-v3.2",
+     "name": "DeepSeek V3.2",
+     "desc": "Yeni genel model",
+     "tier": "Pro"
+    },
+    {
+     "id": "deepseek-v3.1",
+     "name": "DeepSeek V3.1",
+     "desc": "Genel amaçlı",
+     "tier": "Pro"
+    },
+    {
+     "id": "deepseek-coder",
+     "name": "DeepSeek Coder",
+     "desc": "Kod yazmada güçlü",
+     "tier": "Pro"
+    }
+   ]
+  },
+  {
+   "id": "kimi",
+   "name": "Kimi",
+   "items": [
+    {
+     "id": "kimi-k2-thinking",
+     "name": "Kimi K2 Thinking",
+     "desc": "Derin düşünme modu",
+     "tier": "Ultra"
+    },
+    {
+     "id": "kimi-k2",
+     "name": "Kimi K2",
+     "desc": "Uzun metin ve kod",
+     "tier": "Pro"
+    }
+   ]
+  },
+  {
+   "id": "qwen",
+   "name": "Qwen",
+   "items": [
+    {
+     "id": "qwen3-max",
+     "name": "Qwen3 Max",
+     "desc": "Alibaba’nın en büyük modeli",
+     "tier": "Ultra"
+    },
+    {
+     "id": "qwen3-235b",
+     "name": "Qwen3 235B",
+     "desc": "Büyük açık model",
+     "tier": "Pro"
+    },
+    {
+     "id": "qwen3-coder",
+     "name": "Qwen3 Coder",
+     "desc": "Kod odaklı",
+     "tier": "Pro"
+    },
+    {
+     "id": "qwen3-32b",
+     "name": "Qwen3 32B",
+     "desc": "Dengeli ve hızlı",
+     "tier": "Pro"
+    }
+   ]
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral",
+   "items": [
+    {
+     "id": "magistral",
+     "name": "Magistral",
+     "desc": "Akıl yürüten model",
+     "tier": "Ultra"
+    },
+    {
+     "id": "mistral-large",
+     "name": "Mistral Large",
+     "desc": "Büyük ve çok dilli",
+     "tier": "Pro"
+    },
+    {
+     "id": "mistral-medium",
+     "name": "Mistral Medium",
+     "desc": "Dengeli",
+     "tier": "Pro"
+    },
+    {
+     "id": "codestral",
+     "name": "Codestral",
+     "desc": "Kod odaklı",
+     "tier": "Pro"
+    },
+    {
+     "id": "mistral-small",
+     "name": "Mistral Small",
+     "desc": "Hafif ve hızlı",
+     "tier": "Free"
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "name": "Meta",
+   "items": [
+    {
+     "id": "llama-4-maverick",
+     "name": "Llama 4 Maverick",
+     "desc": "Meta’nın en büyük açık modeli",
+     "tier": "Ultra"
+    },
+    {
+     "id": "llama-3.1-405b",
+     "name": "Llama 3.1 405B",
+     "desc": "Dev açık model",
+     "tier": "Ultra"
+    },
+    {
+     "id": "llama-4-scout",
+     "name": "Llama 4 Scout",
+     "desc": "Hızlı, görsel destekli",
+     "tier": "Pro"
+    },
+    {
+     "id": "llama-3.3-70b",
+     "name": "Llama 3.3 70B",
+     "desc": "Sağlam ve dengeli",
+     "tier": "Pro"
+    },
+    {
+     "id": "llama-3.1-8b",
+     "name": "Llama 3.1 8B",
+     "desc": "Çok hızlı",
+     "tier": "Free"
+    }
+   ]
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "items": [
+    {
+     "id": "nemotron-ultra-253b",
+     "name": "Nemotron Ultra 253B",
+     "desc": "NVIDIA’nın en büyük modeli",
+     "tier": "Ultra"
+    },
+    {
+     "id": "nemotron-super-49b",
+     "name": "Nemotron Super 49B",
+     "desc": "Güçlü ve verimli",
+     "tier": "Pro"
+    },
+    {
+     "id": "nemotron-70b",
+     "name": "Nemotron 70B",
+     "desc": "Yönerge takibinde güçlü",
+     "tier": "Pro"
+    },
+    {
+     "id": "nemotron-nano-9b",
+     "name": "Nemotron Nano 9B",
+     "desc": "Hafif",
+     "tier": "Free"
+    }
+   ]
+  }
+ ]
+}

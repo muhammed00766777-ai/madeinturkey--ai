@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yönetici Paneli · MadeİnTurkey Ai</title>
+<style>
+:root{--bg:#141414;--p:#1f1f1f;--l:#333;--t:#eee;--m:#9a9a9a;--r:#e30a17}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:15px system-ui,sans-serif;padding:20px}
+button,input,textarea{font:inherit;color:inherit}.w{max-width:1100px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+h1{font-size:22px}h2{font-size:16px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.c{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:16px;margin-bottom:12px}.g .c{margin:0}
+.c b{display:block;font-size:28px;margin-top:4px}.c span{color:var(--m);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+input,textarea{width:100%;background:#111;border:1px solid var(--l);border-radius:10px;padding:10px;margin:6px 0 12px}input[type=checkbox]{width:auto;margin:0 8px 0 0}
+.b{background:var(--r);border:0;color:#fff;border-radius:10px;padding:9px 16px;cursor:pointer}.b.s{background:#333;padding:5px 10px;font-size:13px}
+.sc{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--l);white-space:nowrap}th{color:var(--m);font-weight:500}
+.bars{display:flex;align-items:flex-end;gap:10px;height:140px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--m)}.bars i{display:inline-block;width:40%;vertical-align:bottom;border-radius:4px 4px 0 0;margin:0 1px}
+.on{color:#4ade80}.off{color:#f87171}#login{max-width:340px;margin:12vh auto}.err{color:#f87171;min-height:1.2em;margin-bottom:8px}
+
+body{background:radial-gradient(900px 500px at 10% -10%,#e30a1722,transparent),radial-gradient(700px 500px at 100% 0,#7c3aed1a,transparent),var(--bg)}
+.top h1{background:linear-gradient(90deg,#fff,#ff8a8a,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c{border-radius:18px;background:linear-gradient(180deg,#232323,#1b1b1b);transition:border-color .2s}.c:hover{border-color:#444}
+.b{background:linear-gradient(135deg,#ff4d4d,#e30a17);font-weight:600;transition:transform .15s,filter .15s}.b:hover{transform:translateY(-1px);filter:brightness(1.1)}.b.s{background:#333}
+select{background:#111;border:1px solid var(--l);color:inherit;border-radius:10px;padding:9px;margin:6px 8px 12px 0;font:inherit}
+.ad{display:flex;gap:12px;align-items:center;background:#161616;border:1px solid var(--l);border-radius:12px;padding:8px;margin-bottom:8px}
+.ad video{width:112px;height:63px;border-radius:8px;background:#000;object-fit:cover;flex-shrink:0}.ad div{flex:1;min-width:0}.ad small{color:var(--m);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnt{font-size:12px;background:#333;border-radius:8px;padding:2px 8px;margin-left:6px;font-weight:400}.pl{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#444}.pl.Pro{background:#6d5df0}.pl.Ultra{background:#e08a00}
+</style></head><body><div class="w">
+<div id="login"><h1 style="margin-bottom:16px">Yönetici girişi</h1><input id="u" placeholder="Kullanıcı adı" autocomplete="username"><input id="p" type="password" placeholder="Şifre" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><div class="err" id="err"></div><button class="b" onclick="login()">Giriş yap</button></div>
+<div id="dash" hidden>
+<div class="top"><h1>MadeİnTurkey Ai · Yönetici Paneli</h1><div><a href="/" style="color:var(--m);margin-right:14px">Siteye dön</a><button class="b s" onclick="out()">Çıkış</button></div></div>
+<div id="warn"></div><div class="g" id="cards"></div>
+<div class="two"><div class="c"><h2>Son 7 gün (kırmızı: görüntülenme, gri: mesaj)</h2><div class="bars" id="bars"></div></div>
+<div class="c"><h2>Model kullanımı</h2><div class="sc"><table id="models"></table></div><h2 style="margin-top:14px">Yapay zekâ sağlayıcıları</h2><div class="sc"><table id="prov"></table></div><h2 style="margin-top:14px">Yanıtlayan sağlayıcı</h2><div class="sc"><table id="pv"></table></div></div></div>
+<div class="c"><h2>Reklam videoları</h2><p style="color:var(--m);font-size:14px;margin-bottom:14px">Kullanıcı Pro planı için en fazla 3, Ultra planı için en fazla 8 videoyu sırayla izler. Her video bitince bir sonrakine geçer, hepsi bitince plan açılır.</p>
+<div class="two"><div><h2 style="margin-bottom:10px">Pro videoları <span class="cnt" id="cp"></span></h2><div id="lp"></div></div><div><h2 style="margin-bottom:10px">Ultra videoları <span class="cnt" id="cu"></span></h2><div id="lu"></div></div></div>
+<h2 style="margin-top:16px">Yeni video ekle</h2><div class="two"><div><label>Başlık</label><input id="at" maxlength="80" placeholder="Örn: Marka X tanıtım"><label>Hangi plan için?</label><br><select id="apl"><option>Pro</option><option>Ultra</option></select></div>
+<div><label>MP4 / WebM dosyası yükle</label><input type="file" id="af" accept="video/mp4,video/webm"><label>ya da video bağlantısı (https://…mp4)</label><input id="au" placeholder="https://…/video.mp4"></div></div>
+<button class="b" id="abtn" onclick="addAd()">Videoyu ekle</button> <span id="ast" style="color:var(--m);margin-left:8px"></span></div>
+<div class="c"><h2>Site ayarları</h2><label>Duyuru (tüm kullanıcılara üstte görünür)</label><input id="an" maxlength="200" placeholder="Boş bırakırsan görünmez">
+<label>Günlük mesaj limiti (üye başına)</label><input id="dl" type="number" min="1" max="1000">
+<label>Yapay zekâya ek bilgi (kurucu, site hakkında vb.)</label><textarea id="pe" rows="3" maxlength="1500" placeholder="Örn: Sitenin destek e-postası ..."></textarea>
+<label>Duyuru türü</label><select id="al"><option value="info">Bilgi</option><option value="warn">Uyarı (turuncu)</option></select> <label>IP başına dakikalık istek sınırı</label><input id="rp" type="number" min="1" max="120"> <label>Plan süresi (saat): videoları izleyen kullanıcıda plan bu kadar açık kalır</label><input id="gh" type="number" min="1" max="720"> <label>Mesaj başına en fazla karakter</label><input id="mc" type="number" min="200" max="8000"> <label style="display:block;margin-bottom:12px"><input type="checkbox" id="rg">Yeni üye kaydı açık</label><label style="display:block;margin-bottom:12px"><input type="checkbox" id="mt">Bakım modu (açıkken kimse mesaj atamaz)</label><button class="b" onclick="saveS()">Kaydet</button></div>
+<div class="c"><h2>Son istekler</h2><div class="sc"><table><thead><tr><th>Zaman</th><th>Üye</th><th>Model</th><th>Sağlayıcı</th><th>Süre</th><th>Durum</th></tr></thead><tbody id="logs"></tbody></table></div></div>
+<div class="two"><div class="c"><h2>Yönetici şifresi</h2><input id="po" type="password" placeholder="Mevcut şifre"><input id="pn" type="password" placeholder="Yeni şifre (en az 8 karakter)"><button class="b" onclick="chPass()">Şifreyi değiştir</button></div>
+<div class="c"><h2>Yedek</h2><p style="color:var(--m);margin-bottom:12px;font-size:14px">Üyeler (şifreler hariç), istatistikler ve ayarlar JSON olarak iner.</p><button class="b" onclick="backup()">Yedeği indir</button> <button class="b" onclick="clearLogs()">İstek kayıtlarını temizle</button></div></div>
+<div class="c"><div class="top" style="margin:0 0 10px"><h2 style="margin:0">Üyeler</h2><div><input id="q" placeholder="Ara…" oninput="flt()" style="width:200px;margin:0 8px 0 0"><button class="b s" onclick="csv()">CSV indir</button></div></div>
+<div class="sc"><table><thead><tr><th>Ad</th><th>E-posta</th><th>Kayıt</th><th>Son görülme</th><th>Plan</th><th>Mesaj</th><th></th></tr></thead><tbody id="users"></tbody></table></div></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);let T=sessionStorage.getItem('at')||'',first=true,timer,L=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>t?new Date(t).toLocaleString('tr-TR'):'-';
+async function api(p,o={}){const r=await fetch('/api/admin'+p,{...o,headers:{'Content-Type':'application/json',Authorization:'Bearer '+T}});const j=await r.json().catch(()=>({}));if(r.status===401)out();if(!r.ok)throw new Error(j.error||'Hata');return j}
+function out(){T='';sessionStorage.removeItem('at');clearInterval(timer);$('#dash').hidden=true;$('#login').hidden=false}
+async function login(){try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:$('#u').value,pass:$('#p').value})});const j=await r.json();if(!r.ok)throw new Error(j.error);T=j.token;sessionStorage.setItem('at',T);start()}catch(e){$('#err').textContent=e.message}}
+function start(){$('#login').hidden=true;$('#dash').hidden=false;first=true;load();loadAds();timer=setInterval(load,10000)}
+function flt(){const q=$('#q').value.toLowerCase();document.querySelectorAll('#users tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))}
+async function load(){try{const s=await api('/stats');L=s.list;
+$('#cards').innerHTML=[['Toplam üye',s.users],['Şu an aktif ziyaretçi',s.active],['Şu an aktif üye',s.activeUsers],['Toplam görüntülenme',s.views],['Bugün görüntülenme',s.today.v],['Toplam mesaj',s.msgs],['Bugün mesaj',s.today.m],['Bugün yeni üye',s.today.u],['Yasaklı üye',s.banned],['Ort. yanıt süresi',s.avgMs+' ms'],['Hatalı istek (son 200)',s.errs]].map(x=>`<div class="c"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+const mx=Math.max(1,...s.days.flatMap(d=>[d.v,d.m]));
+$('#bars').innerHTML=s.days.map(d=>`<div><i style="height:${d.v/mx*110}px;background:#e30a17" title="Görüntülenme ${d.v}"></i><i style="height:${d.m/mx*110}px;background:#666" title="Mesaj ${d.m}"></i><br>${d.d.slice(5)}</div>`).join('');
+$('#models').innerHTML=Object.entries(s.models).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v} mesaj</td></tr>`).join('')||'<tr><td>Henüz veri yok</td></tr>';
+$('#prov').innerHTML=Object.entries(s.providers).map(([k,v])=>`<tr><td>${k}</td><td class="${v?'on':'off'}">${v?'anahtar var':'yok'}</td></tr>`).join('');
+$('#warn').innerHTML=s.adminDefault?'<div class="c" style="border-color:#e30a17;color:#f87171">⚠ Varsayılan yönetici şifresini hâlâ kullanıyorsun. Aşağıdan hemen değiştir.</div>':'';
+$('#pv').innerHTML=Object.entries(s.provs).map(([k,v])=>`<tr><td>${esc(k||'-')}</td><td>${v} yanıt</td></tr>`).join('')||'<tr><td>Henüz veri yok</td></tr>';
+$('#logs').innerHTML=s.logs.map(l=>`<tr><td>${fmt(l.t)}</td><td>${esc(l.u||'-')}</td><td>${esc(l.model||'-')}</td><td>${esc(l.prov||'-')}</td><td>${l.ms?l.ms+' ms':'-'}</td><td class="${l.ok?'on':'off'}">${l.ok?'başarılı':esc(l.err||'hata')}</td></tr>`).join('')||'<tr><td colspan="6">Henüz istek yok</td></tr>';
+$('#users').innerHTML=s.list.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${fmt(u.created)}</td><td>${fmt(u.seen)}</td><td><span class="pl ${u.plan}">${u.plan}</span></td><td>${u.msgs}</td><td><button class="b s" onclick="ban('${u.id}')">${u.banned?'Yasağı kaldır':'Yasakla'}</button> <button class="b s" onclick="del('${u.id}')">Sil</button></td></tr>`).join('')||'<tr><td colspan="7">Henüz üye yok</td></tr>';flt();
+if(first){first=false;$('#an').value=s.settings.announce;$('#mt').checked=s.settings.maintenance;$('#rg').checked=s.settings.registration;$('#dl').value=s.settings.dailyLimit;$('#pe').value=s.settings.persona;$('#al').value=s.settings.announceLevel||'info';$('#rp').value=s.settings.ratePerMin||20;$('#mc').value=s.settings.maxChars||8000;$('#gh').value=s.settings.grantHours||24}
+}catch(e){}}
+async function saveS(){try{await api('/settings',{method:'POST',body:JSON.stringify({announce:$('#an').value,maintenance:$('#mt').checked,registration:$('#rg').checked,dailyLimit:$('#dl').value,persona:$('#pe').value,announceLevel:$('#al').value,ratePerMin:$('#rp').value,maxChars:$('#mc').value,grantHours:$('#gh').value})});alert('Kaydedildi')}catch(e){alert(e.message)}}
+async function clearLogs(){if(confirm('Son istek kayıtları silinsin mi?')){try{await api('/logs/clear',{method:'POST'});load()}catch(e){alert(e.message)}}}
+async function ban(id){await api('/user/'+id+'/ban',{method:'POST'});load()}
+async function del(id){if(confirm('Bu üye silinsin mi?')){await api('/user/'+id,{method:'DELETE'});load()}}
+function csv(){const r=[['Ad','E-posta','Kayıt','Son görülme','Mesaj']].concat(L.map(u=>[u.name,u.email,fmt(u.created),fmt(u.seen),u.msgs]));const b=new Blob(['\ufeff'+r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='uyeler.csv';a.click()}
+async function chPass(){try{await api('/password',{method:'POST',body:JSON.stringify({old:$('#po').value,new:$('#pn').value})});$('#po').value=$('#pn').value='';alert('Şifre değiştirildi');load()}catch(e){alert(e.message)}}
+async function backup(){const r=await fetch('/api/admin/backup',{headers:{Authorization:'Bearer '+T}});const b=await r.blob();const x=document.createElement('a');x.href=URL.createObjectURL(b);x.download='yedek.json';x.click()}
+const adRow=a=>`<div class="ad"><video src="${esc(a.url)}" preload="metadata" muted></video><div><b>${esc(a.title)}</b><small>${esc(a.url)}</small></div><button class="b s" onclick="delAd('${a.id}')">Sil</button></div>`;
+async function loadAds(){try{const j=await api('/ads');for(const [k,id,c] of [['Pro','lp','cp'],['Ultra','lu','cu']]){const l=j.ads.filter(a=>a.plan===k);$('#'+id).innerHTML=l.map(adRow).join('')||'<p style="color:var(--m);font-size:14px">Henüz video yok</p>';$('#'+c).textContent=l.length+' / '+j.limits[k]}}catch(e){}}
+async function addAd(){const t=$('#at').value.trim(),pl=$('#apl').value,f=$('#af').files[0],u=$('#au').value.trim(),st=$('#ast'),btn=$('#abtn');
+if(!f&&!u)return st.textContent='Bir dosya seç ya da bağlantı yaz.';
+btn.disabled=true;st.textContent=f?'Yükleniyor…':'Ekleniyor…';
+try{let r;if(f){r=await fetch('/api/admin/ads/upload?plan='+pl+'&title='+encodeURIComponent(t),{method:'POST',headers:{'Content-Type':f.type,Authorization:'Bearer '+T},body:f})}
+else r=await fetch('/api/admin/ads',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+T},body:JSON.stringify({title:t,url:u,plan:pl})});
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Hata');$('#at').value=$('#au').value='';$('#af').value='';st.textContent='Eklendi ✓';loadAds()}catch(e){st.textContent=e.message}btn.disabled=false}
+async function delAd(id){if(confirm('Bu video silinsin mi?')){await api('/ads/'+id,{method:'DELETE'});loadAds()}}
+if(T)start();
+</script></body></html>
